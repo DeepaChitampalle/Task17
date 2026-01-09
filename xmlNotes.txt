@@ -1,0 +1,62 @@
+xml:
+XML-based configuration is a way of configuring Spring applications using an
+XML file (usually applicationContext.xml).
+Beans are defined using the <bean> tag.
+Dependencies are injected using <property> or <constructor-arg>.
+The Spring container reads the XML file and creates/manages objects.
+
+why XML configuration was used before annotations:
+Before Spring 2.5, annotations were not widely supported,
+so XML was the main configuration approach.
+XML was flexible, external, and suitable for large enterprise applications.
+
+Advantages of XML-based configuration:
+Clear separation of concerns
+Centralized configuration
+No dependency on Spring annotations
+Good for large projects
+
+Disadvantages:
+Too much boilerplate code
+Difficult to maintain for large applications
+Less readable compared to annotations
+
+bean lifecycle using XML configuration:
+1.Bean Instantiation
+Spring container creates the bean object using the class defined in XML.
+2.Dependency Injection
+Spring injects values or references using <property> or <constructor-arg>.
+3.BeanNameAware (Optional)
+If bean implements BeanNameAware, Spring calls setBeanName().
+4.BeanFactoryAware / ApplicationContextAware
+If implemented, Spring injects container information.
+5. BeanPostProcessor – Before Initialization
+postProcessBeforeInitialization() is executed.
+6. Initialization
+Custom initialization logic runs:
+init-method in XML
+OR
+InitializingBean.afterPropertiesSet()
+7. BeanPostProcessor – After Initialization
+postProcessAfterInitialization() is executed.
+8. Bean Ready for Use
+Bean is now ready to serve application requests.
+9. Destruction
+When container shuts down, destroy methods are called:
+destroy-method in XML
+OR
+DisposableBean.destroy()
+
+XML-Based Configuration:
+Beans and dependencies are defined in XML files.
+Provides complete separation between configuration and Java code.
+Supports setter and constructor injection.
+Verbose and difficult to maintain for large applications.
+Mostly used in legacy Spring projects.
+
+Annotation-Based Configuration
+Beans and dependencies are defined using annotations in Java classes.
+Reduces XML and improves readability.
+Uses annotations like @Component, @Autowired, @Service.
+Faster development and easier maintenance.
+Widely used in modern Spring and Spring Boot applications.
